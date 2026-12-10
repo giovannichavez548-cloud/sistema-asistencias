@@ -1,30 +1,52 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión - Alumnos</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Alumno</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="card">
-        <h2>PORTAL ALUMNO</h2>
-        {% with messages = get_flashed_messages() %}
-          {% if messages %}{% for message in messages %}<div class="flash-error">{{ message }}</div>{% endfor %}{% endif %}
-        {% endwith %}
-        <form action="/login" method="POST">
-            <div class="form-group">
-                <label>Correo Electrónico</label>
-                <input type="email" name="correo" required placeholder="correo@ejemplo.com">
-            </div>
-            <div class="form-group">
-                <label>Contraseña</label>
-                <input type="password" name="password" required placeholder="••••••••">
-            </div>
-            <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
-        </form>
-        <div class="link-text">¿No tienes cuenta? <a href="/registro">Regístrate aquí</a></div>
-        <a href="/" class="back-link" style="margin-top: 15px; display: block;">← Volver al menú principal</a>
-    </div>
+  <div class="contenedor">
+    <h2>Acceso de Alumno</h2>
+    <p>Usa tu correo institucional terminado en <strong>@soycesitem</strong>.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="mensajes">
+          {% for msg in messages %}
+            <p class="alerta">{{ msg }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <label for="correo">Correo institucional:</label>
+      <input
+        type="email"
+        id="correo"
+        name="correo"
+        required
+        pattern="^[^@\s]+@soycesitem$"
+        placeholder="matricula@soycecytem.mx"
+        title="El correo debe terminar en @soycecytem.mx"
+      >
+
+      <label for="password">Contraseña:</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        placeholder="Tu contraseña"
+      >
+
+      <button type="submit">Iniciar sesión</button>
+    </form>
+
+    <p>¿No tienes cuenta? <a href="{{ url_for('registro') }}">Regístrate aquí</a></p>
+    <p><a href="{{ url_for('index') }}">Volver al inicio</a></p>
+  </div>
 </body>
 </html>

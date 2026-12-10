@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro Padre</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Registro de Padre</h2>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}<p>{{ msg }}</p>{% endfor %}
+    {% endif %}
+  {% endwith %}
+  <form method="POST">
+    <label>Nombre completo:</label>
+    <input type="text" name="nombre" required>
+    <label>Número de teléfono:</label>
+    <input type="tel" name="telefono" required placeholder="Ej. 7121234567">
+    <label>Correo electrónico:</label>
+    <input type="email" name="correo" required>
+    <label>Matrícula del alumno:</label>
+    <input type="text" name="matricula_alumno" required>
+    <label>Contraseña:</label>
+    <input type="password" name="password" required>
+    <button type="submit">Registrarme</button>
+  </form>
+  <p><a href="{{ url_for('padre_login') }}">Ya tengo cuenta</a></p>
+</body>
+</html>

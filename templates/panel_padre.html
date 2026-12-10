@@ -1,0 +1,43 @@
+<script id="fechas-data" type="application/json">
+  {{ fechas_registradas | tojson }}
+</script>
+<script>
+  const fechasRegistradas = new Set(
+    JSON.parse(document.getElementById('fechas-data').textContent)
+  );
+  const mesSelector = document.getElementById('mesSelector');
+  const calendario = document.getElementById('calendario');
+
+  const hoy = new Date();
+  const mesDefecto = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`;
+  mesSelector.value = mesDefecto;
+
+  function renderCalendario(ym) {
+    calendario.innerHTML = '';
+    if (!ym) return;
+    const [anio, mes] = ym.split('-').map(Number);
+    const primerDia = new Date(anio, mes - 1, 1);
+    const ultimoDia = new Date(anio, mes, 0).getDate();
+    const inicioSemana = primerDia.getDay();
+
+    for (let i = 0; i < inicioSemana; i++) {
+      const vacio = document.createElement('div');
+      calendario.appendChild(vacio);
+    }
+
+    for (let dia = 1; dia <= ultimoDia; dia++) {
+      const fechaStr = `${anio}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+      const celda = document.createElement('div');
+      celda.className = 'dia-celda';
+      celda.textContent = dia;
+      if (fechasRegistradas.has(fechaStr)) {
+        celda.classList.add('dia-asistio');
+        celda.title = 'Asistencia registrada';
+      }
+      calendario.appendChild(celda);
+    }
+  }
+
+  mesSelector.addEventListener('change', (e) => renderCalendario(e.target.value));
+  renderCalendario(mesDefecto);
+</script>

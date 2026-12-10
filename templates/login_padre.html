@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Padre</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Acceso Padre</h2>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}<p>{{ msg }}</p>{% endfor %}
+    {% endif %}
+  {% endwith %}
+  <form method="POST">
+    <label>Correo:</label>
+    <input type="email" name="correo" required>
+    <label>Contraseña:</label>
+    <input type="password" name="password" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <p><a href="{{ url_for('padre_recuperar') }}">Olvidé mi contraseña</a></p>
+  <p><a href="{{ url_for('padre_registro') }}">Crear cuenta de padre</a></p>
+</body>
+</html>
