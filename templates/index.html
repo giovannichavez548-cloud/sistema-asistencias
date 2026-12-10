@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Asistencias</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Asistencias</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <h1>CONTROL DE ASISTENCIAS</h1>
-            <p>Seleccione su perfil para continuar</p>
-            <a href="/login" class="btn btn-primary">Portal de Alumnos</a>
-            <a href="/docente/login" class="btn btn-outline">Portal de Docentes / Orientación</a>
-            <a href="/admin/login" class="btn btn-subtle">Escáner Administrador</a>
-        </div>
+  <div class="contenedor">
+    <h2>CONTROL DE ASISTENCIAS</h2>
+    <p>Seleccione su perfil para continuar</p>
+
+    <div class="botones">
+      <a href="{{ url_for('login') }}" class="btn">Portal de Alumnos</a>
+      <a href="{{ url_for('docente_login') }}" class="btn">Portal de Docentes / Orientación</a>
+      <a href="{{ url_for('padre_login') }}" class="btn">Portal de Padres</a>
+      <a href="{{ url_for('admin_login') }}" class="btn">Escáner Administrador</a>
     </div>
+  </div>
 </body>
 </html>
